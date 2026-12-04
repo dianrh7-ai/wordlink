@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>WordLink — The Last-Letter Chain Game</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">
+      <span class="logo">🔗</span>
+      <div>
+        <h1>WORDLINK</h1>
+        <p class="tagline">The Last-Letter Chain Game</p>
+      </div>
+    </div>
+    <div class="timer" id="timer-box">
+      <span class="timer-label">TIME</span>
+      <span class="timer-num" id="time-num">2:00</span>
+      <div class="time-track"><div class="time-bar" id="time-bar"></div></div>
+    </div>
+  </header>
+
+  <!-- Title screen -->
+  <section id="screen-title" class="screen active">
+    <div class="title-wrap">
+      <div class="title-main">
+        <h2>Link words.<br>Beat the clock.</h2>
+        <p class="pitch">Every word you play must start with the <b>last letter</b> of the word
+        before it. A good chain earns more points — and every word you play
+        buys you <b>+4 seconds</b>. One round, two minutes, no mercy.</p>
+        <div class="rules">
+          <div class="rule"><span class="rule-num">1</span><div><b>Chain it.</b> CAT → TIGER → RABBIT. The last letter is your next first letter.</div></div>
+          <div class="rule"><span class="rule-num">2</span><div><b>Score it.</b> Longer words pay more. Every 5-word chain is a level up — the multiplier grows.</div></div>
+          <div class="rule"><span class="rule-num">3</span><div><b>Chase gold.</b> Words starting with the golden letter pay <b>double</b>. A wrong word resets your chain.</div></div>
+        </div>
+        <button id="start-btn" class="btn primary big">▶ Start a round</button>
+        <p class="best" id="best-title"></p>
+        <p class="controls-line">Type a word + Enter to play · Hint (−20 pts) · Skip (−5s, new start word)</p>
+      </div>
+      <div class="mascot-panel title-mascot">
+        <canvas id="mochi" width="260" height="240"></canvas>
+        <p class="mochi-name">Mochi — your mascot</p>
+        <p class="mochi-tip" id="mochi-tip">Meow! Type a word that starts with the last letter of the one before it.</p>
+      </div>
+    </div>
+    <button id="how-btn" class="btn ghost">How to play &amp; the twist</button>
+    <div id="how-panel" class="how-panel">
+      <h3>The twist: the chain is the game</h3>
+      <p>Most word games ask you to find <i>a</i> word. WordLink asks you to find
+      <i>the next</i> word — the last letter of what you just played decides what
+      you can play next, so every word is both a score and a trap you set for
+      yourself. Play a long word ending in <b>X</b> and you may strand yourself;
+      play a short word ending in <b>E</b> and the chain flows on. The golden
+      letter, the growing multiplier and the +4 seconds per word turn a simple
+      chain into a race: keep it alive, keep it long, keep it golden.</p>
+      <p><b>Controls:</b> type a word, press Enter (or click Play Word). Hint reveals
+      a valid word (−20 points, 3 per round). Skip starts a fresh word and resets
+      the chain (−5 seconds). Space starts a round from the title screen.</p>
+    </div>
+  </section>
+
+  <!-- Play screen -->
+  <section id="screen-play" class="screen">
+    <div class="play-grid">
+      <div class="play-main">
+        <div class="chain-box">
+          <div class="chain-label">YOUR CHAIN</div>
+          <div id="chain-list" class="chain-list"></div>
+          <div class="current-line">
+            <span>Last word: <b id="last-word">—</b></span>
+            <span class="req">Next word must start with <span id="req-letter">—</span></span>
+          </div>
+        </div>
+        <div class="input-row">
+          <input id="word-input" type="text" autocomplete="off" autocapitalize="off"
+                 spellcheck="false" maxlength="8" placeholder="Type a word…" aria-label="Your word">
+          <button id="submit-btn" class="btn primary">Play Word ⏎</button>
+        </div>
+        <p id="feedback" class="feedback"></p>
+        <p id="hint-line" class="hint-line"></p>
+        <div class="play-actions">
+          <button id="hint-btn" class="btn">Hint (3 left, −20)</button>
+          <button id="skip-btn" class="btn">Skip — new start word (−5s)</button>
+        </div>
+      </div>
+      <aside class="side">
+        <div class="stat-grid">
+          <div class="stat"><span class="stat-label">SCORE</span><span class="stat-num" id="score-num">0</span></div>
+          <div class="stat"><span class="stat-label">CHAIN</span><span class="stat-num" id="chain-num">0</span></div>
+          <div class="stat"><span class="stat-label">MULTIPLIER</span><span class="stat-num" id="mult-num">x1</span></div>
+          <div class="stat"><span class="stat-label">LEVEL</span><span class="stat-num" id="level-num">1</span></div>
+          <div class="stat"><span class="stat-label">GOLDEN LETTER ×2</span><span class="stat-num gold" id="golden-num">—</span></div>
+          <div class="stat"><span class="stat-label">BEST</span><span class="stat-num" id="best-num">0</span></div>
+        </div>
+        <div class="mascot-panel">
+          <canvas id="mochi-play" width="260" height="200"></canvas>
+          <p class="mochi-name">Mochi — your mascot</p>
+          <p class="mochi-tip small" id="mochi-tip-play"></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Game over screen -->
+  <section id="screen-over" class="screen">
+    <div class="over-wrap">
+      <h2 id="final-title">Time's Up!</h2>
+      <p id="new-best" class="new-best" style="display:none">★ New best score! ★</p>
+      <div class="final-score"><span id="final-score">0</span><span class="final-label">points</span></div>
+      <div class="final-stats">
+        <div class="fstat"><span class="fstat-num" id="final-words">0</span><span class="fstat-label">words played</span></div>
+        <div class="fstat"><span class="fstat-num" id="final-chain">0</span><span class="fstat-label">best chain</span></div>
+        <div class="fstat"><span class="fstat-num" id="final-longest">—</span><span class="fstat-label">longest word</span></div>
+        <div class="fstat"><span class="fstat-num" id="final-accuracy">0%</span><span class="fstat-label">accuracy</span></div>
+      </div>
+      <button id="again-btn" class="btn primary big">↻ Play again</button>
+      <p class="over-tip">Tip: end your words on E, S, T or R — the chain flows on. End on X and you are on your own.</p>
+    </div>
+  </section>
+
+  <footer>WordLink — an original word game. 700+ words, no network, no setup. Mochi is the mascot, not the game.</footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
