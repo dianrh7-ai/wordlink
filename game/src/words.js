@@ -85,3 +85,23 @@ export function randomSeedWord(rng) {
   const pool = WORDS.filter((w) => SEED_ENDINGS.has(w[w.length - 1]));
   return pool[Math.floor(rng() * pool.length)];
 }
+
+// Themed levels (v2): each level has a theme; words in the theme pay +15
+// and count toward a 3-word Theme Quest (+50 and +6s). Every theme word was
+// verified to exist in WORDS above — a theme word that is not in the
+// dictionary would be unplayable, so the lists are checked, not invented.
+export const THEMES = [
+  { name: 'Animals', icon: '🐾', words: ['animal','ant','bear','bird','bee','bull','cat','chicken','deer','dog','duck','eagle','elephant','fish','frog','goat','goose','hawk','hen','horse','lion','monkey','mouse','pig','rabbit','seal','sheep','snake','tiger','wolf','zebra'] },
+  { name: 'Food', icon: '🍎', words: ['apple','bean','beef','beer','bread','butter','cake','candy','cheese','cherry','chicken','coffee','corn','cream','cup','dish','egg','fish','fork','fruit','grape','honey','jam','jelly','juice','lemon','lunch','meal','meat','menu','milk','orange','oven','pan','peach','pear','pepper','plate','pot','potato','rice','roll','salad','salt','sauce','soup','spoon','steak','sugar','tea','toast','tomato','water','wine'] },
+  { name: 'Space', icon: '🚀', words: ['beam','crew','earth','flight','galaxy','glow','launch','light','moon','night','orbit','pilot','planet','ray','rocket','ship','shine','sky','solar','space','star','sun'] },
+  { name: 'Nature', icon: '🌿', words: ['autumn','beach','bloom','cloud','coast','cold','dust','fire','field','flame','flower','forest','frost','garden','grass','heat','hill','ice','island','lake','leaf','mud','ocean','pond','rain','river','rock','root','rose','sand','sea','season','seed','shore','snow','soil','spring','stone','storm','summer','tree','valley','warm','wave','wind','winter'] },
+  { name: 'Home', icon: '🏠', words: ['bag','bath','bed','bell','book','bowl','box','brush','candle','card','carpet','chair','clock','coat','couch','cup','curtain','desk','door','dress','floor','fork','frame','game','glove','hat','home','house','key','kitchen','knife','lamp','letter','lock','mail','mirror','oven','page','paint','pan','paper','pen','pencil','phone','photo','plate','pot','radio','ring','roof','room','rug','sheet','shoe','shirt','shower','sink','soap','sock','spoon','stove','table','towel','wall','watch','window'] },
+  { name: 'Travel', icon: '✈️', words: ['airport','bag','beach','boat','bridge','bus','camera','camp','car','castle','church','city','climb','coast','discover','flight','guide','hotel','island','journey','map','market','north','pack','palace','park','path','photo','plane','port','road','route','sail','scene','school','ship','shop','south','station','temple','tent','ticket','tour','town','train','trail','trip','view','village','walk','west','zoo'] },
+  { name: 'Music', icon: '🎵', words: ['album','band','beat','bell','club','concert','dance','drum','folk','guitar','horn','jazz','listen','loud','melody','music','note','opera','party','piano','play','pop','quiet','radio','record','rock','show','sing','smooth','soft','song','sound','stage','sweet','track','tune','violin','voice'] },
+  { name: 'Sport', icon: '⚽', words: ['ball','basket','camp','catch','climb','coach','court','crowd','defeat','fan','field','game','goal','golf','hit','hunt','jump','kick','lose','match','pass','play','pool','prize','race','ride','run','sail','score','shoot','soccer','sport','swim','team','tennis','throw','track','victory','win'] },
+];
+
+// The theme for a level: themes rotate in order and repeat.
+export function themeForLevel(level) {
+  return THEMES[(level - 1) % THEMES.length];
+}

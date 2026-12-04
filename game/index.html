@@ -22,6 +22,7 @@
       <span class="timer-num" id="time-num">2:00</span>
       <div class="time-track"><div class="time-bar" id="time-bar"></div></div>
     </div>
+    <button id="mute-btn" class="btn ghost small" title="Sound on/off">🔊</button>
   </header>
 
   <!-- Title screen -->
@@ -31,11 +32,14 @@
         <h2>Link words.<br>Beat the clock.</h2>
         <p class="pitch">Every word you play must start with the <b>last letter</b> of the word
         before it. A good chain earns more points — and every word you play
-        buys you <b>+4 seconds</b>. One round, two minutes, no mercy.</p>
+        buys you <b>+4 seconds</b>. One round, two minutes, no mercy.
+        <b>New in v2:</b> every level has a word theme — play theme words for
+        <b>+15</b> and finish the Theme Quest for <b>+50 and +6 seconds</b>.</p>
         <div class="rules">
           <div class="rule"><span class="rule-num">1</span><div><b>Chain it.</b> CAT → TIGER → RABBIT. The last letter is your next first letter.</div></div>
           <div class="rule"><span class="rule-num">2</span><div><b>Score it.</b> Longer words pay more. Every 5-word chain is a level up — the multiplier grows.</div></div>
           <div class="rule"><span class="rule-num">3</span><div><b>Chase gold.</b> Words starting with the golden letter pay <b>double</b>. A wrong word resets your chain.</div></div>
+          <div class="rule"><span class="rule-num">4</span><div><b>Chase the theme.</b> Each level has a theme — Animals, Food, Space and more. Theme words pay <b>+15</b>, and 3 of them complete the Theme Quest (<b>+50, +6s</b>).</div></div>
         </div>
         <button id="start-btn" class="btn primary big">▶ Start a round</button>
         <p class="best" id="best-title"></p>
@@ -60,6 +64,11 @@
       <p><b>Controls:</b> type a word, press Enter (or click Play Word). Hint reveals
       a valid word (−20 points, 3 per round). Skip starts a fresh word and resets
       the chain (−5 seconds). Space starts a round from the title screen.</p>
+      <p><b>Themes (v2):</b> every level has a theme — Animals, Food, Space, Nature,
+      Home, Travel, Music, Sport, then it repeats. A word in the level's theme
+      pays +15 and counts toward the Theme Quest: 3 theme words complete it for
+      +50 points and +6 seconds. The theme changes on every level up, so the
+      best word keeps changing twice over.</p>
     </div>
   </section>
 
@@ -68,10 +77,21 @@
     <div class="play-grid">
       <div class="play-main">
         <div class="chain-box">
+          <div class="theme-banner" id="theme-banner">
+            <span id="theme-name">LEVEL 1 — ANIMALS</span>
+            <span id="quest-progress">Theme quest: 0/3</span>
+          </div>
+          <div class="streak-row">
+            <span class="streak-badge" id="streak-badge" style="display:none"></span>
+            <span class="combo-banner" id="combo-banner"></span>
+          </div>
           <div class="chain-label">YOUR CHAIN</div>
           <div id="chain-list" class="chain-list"></div>
+          <div class="level-progress"><div class="level-bar" id="level-bar"></div></div>
+          <div class="level-progress-text" id="level-progress-text"></div>
           <div class="current-line">
             <span>Last word: <b id="last-word">—</b></span>
+            <span class="next-tile" id="next-tile">NEXT: —</span>
             <span class="req">Next word must start with <span id="req-letter">—</span></span>
           </div>
         </div>
@@ -89,7 +109,7 @@
       </div>
       <aside class="side">
         <div class="stat-grid">
-          <div class="stat"><span class="stat-label">SCORE</span><span class="stat-num" id="score-num">0</span></div>
+          <div class="stat" id="score-stat"><span class="stat-label">SCORE</span><span class="stat-num" id="score-num">0</span></div>
           <div class="stat"><span class="stat-label">CHAIN</span><span class="stat-num" id="chain-num">0</span></div>
           <div class="stat"><span class="stat-label">MULTIPLIER</span><span class="stat-num" id="mult-num">x1</span></div>
           <div class="stat"><span class="stat-label">LEVEL</span><span class="stat-num" id="level-num">1</span></div>
@@ -110,6 +130,8 @@
     <div class="over-wrap">
       <h2 id="final-title">Time's Up!</h2>
       <p id="new-best" class="new-best" style="display:none">★ New best score! ★</p>
+      <p id="new-best-chain" class="new-best" style="display:none">★ New best chain! ★</p>
+      <p id="final-rank" class="rank-title"></p>
       <div class="final-score"><span id="final-score">0</span><span class="final-label">points</span></div>
       <div class="final-stats">
         <div class="fstat"><span class="fstat-num" id="final-words">0</span><span class="fstat-label">words played</span></div>
@@ -117,12 +139,16 @@
         <div class="fstat"><span class="fstat-num" id="final-longest">—</span><span class="fstat-label">longest word</span></div>
         <div class="fstat"><span class="fstat-num" id="final-accuracy">0%</span><span class="fstat-label">accuracy</span></div>
       </div>
+      <div class="best-chain-box">
+        <div class="chain-label">YOUR BEST CHAIN</div>
+        <div id="final-chain-path" class="chain-list"></div>
+      </div>
       <button id="again-btn" class="btn primary big">↻ Play again</button>
       <p class="over-tip">Tip: end your words on E, S, T or R — the chain flows on. End on X and you are on your own.</p>
     </div>
   </section>
 
-  <footer>WordLink — an original word game. 700+ words, no network, no setup. Mochi is the mascot, not the game.</footer>
+  <footer>WordLink v2 — an original word game. 2,086 words, themed levels, no network, no setup. Mochi is the mascot, not the game.</footer>
 </div>
 <script type="module" src="src/main.js"></script>
 </body>
